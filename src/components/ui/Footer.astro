@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="site-footer mt-24 border-t border-line">
+  <div class="container-page grid gap-8 py-10 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="max-w-sm">
+      <div class="flex items-center gap-2.5 font-semibold">
+        <Logo size={22} />
+        Laboratori i Kriptografisë
+      </div>
+      <p class="mt-3 text-muted">
+        Projekt universitar mbi kursin e Kriptografisë (UAMD). Të gjitha llogaritjet bëhen lokalisht në shfletues; studimet ruhen vetëm në këtë pajisje.
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow mb-3">Laboratori</p>
+      <ul class="space-y-2 text-muted">
+        <li><a href="/eksploro/" class="hover:text-fg">Eksploro algoritmet</a></li>
+        <li><a href="/studime/krijo/" class="hover:text-fg">Krijo një studim</a></li>
+        <li><a href="/studime/" class="hover:text-fg">Studimet e mia</a></li>
+        <li><a href="/biblioteka/" class="hover:text-fg">Biblioteka</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow mb-3">Projekti</p>
+      <ul class="space-y-2 text-muted">
+        <li><a href="/rreth-projektit/" class="hover:text-fg">Rreth projektit</a></li>
+        <li><a href="/rreth-projektit/#burimet" class="hover:text-fg">Burimet akademike</a></li>
+        <li><a href="/studime/studim/?shembull=referenca" class="hover:text-fg">Studimi i referencës</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line-soft">
+    <div class="container-page flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-faint">
+      <span>Sabian Zhupa · Kursi i Kriptografisë, pedagog Artur Baxhaku</span>
+      <span>Vetëm për qëllime mësimore. Parametrat e vegjël nuk janë të sigurt për përdorim real.</span>
+    </div>
+  </div>
+</footer>

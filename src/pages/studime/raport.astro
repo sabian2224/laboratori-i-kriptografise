@@ -1,0 +1,10 @@
+---
+import StudyView from '../../components/research/StudyView';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Raporti" section="studime">
+  <div class="container-page py-10 print:p-0">
+    <StudyView client:only="react" mode="print" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+/** Server-side KaTeX: formulas are rendered at build time, no client JavaScript. */
+import katex from 'katex';
+
+interface Props {
+  tex: string;
+  display?: boolean;
+  class?: string;
+}
+const { tex, display = false, class: cls = '' } = Astro.props;
+const html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, output: 'html' });
+---
+
+<span class={cls} set:html={html} />

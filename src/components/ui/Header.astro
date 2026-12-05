@@ -1,0 +1,87 @@
+---
+import { Menu, Moon, Sun } from 'lucide-react';
+import Logo from './Logo.astro';
+
+interface Props {
+  section?: string;
+}
+const { section } = Astro.props;
+const links = [
+  { href: '/', label: 'Kryefaqja', id: 'home' },
+  { href: '/eksploro/', label: 'Eksploro', id: 'eksploro' },
+  { href: '/studime/', label: 'Studime', id: 'studime' },
+  { href: '/biblioteka/', label: 'Biblioteka', id: 'biblioteka' },
+];
+---
+
+<header class="site-header sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/75">
+  <div class="container-page flex h-14 items-center gap-6">
+    <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="Laboratori i Kriptografisë, kryefaqja">
+      <Logo size={26} />
+      <span class="text-[0.95rem]">Laboratori i Kriptografisë</span>
+    </a>
+    <nav class="ml-2 hidden items-center gap-1 md:flex" aria-label="Navigimi kryesor">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[
+              'rounded-md px-3 py-1.5 text-sm transition-colors',
+              section === l.id ? 'bg-surface text-fg' : 'text-muted hover:text-fg',
+            ]}
+            aria-current={section === l.id ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="ml-auto flex items-center gap-1">
+      <a href="/rreth-projektit/" class="hidden rounded-md px-3 py-1.5 text-sm text-muted hover:text-fg lg:inline">Rreth projektit</a>
+      <button type="button" class="btn btn-ghost btn-icon" data-theme-toggle aria-label="Ndrysho temën">
+        <Sun className="theme-sun" aria-hidden="true" />
+        <Moon className="theme-moon" aria-hidden="true" />
+      </button>
+      <details class="relative md:hidden" data-mobile-menu>
+        <summary class="btn btn-ghost btn-icon" aria-label="Menyja"><Menu aria-hidden="true" /></summary>
+        <nav class="card absolute right-0 mt-2 flex w-52 flex-col p-1.5 shadow-xl" aria-label="Navigimi kryesor">
+          {
+            links.map((l) => (
+              <a href={l.href} class:list={['rounded-md px-3 py-2 text-sm', section === l.id ? 'bg-surface text-fg' : 'text-muted']}>
+                {l.label}
+              </a>
+            ))
+          }
+          <a href="/rreth-projektit/" class="rounded-md px-3 py-2 text-sm text-muted">Rreth projektit</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  :global([data-theme='dark']) .theme-moon,
+  :global([data-theme='light']) .theme-sun {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('lk-theme', next);
+      } catch {
+        /* private mode */
+      }
+      window.dispatchEvent(new CustomEvent('lk-theme', { detail: next }));
+    }),
+  );
+  document.addEventListener('click', (e) => {
+    const m = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+    if (m?.open && !m.contains(e.target as Node)) m.open = false;
+  });
+</script>

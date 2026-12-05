@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('biblioteka')).sort((a, b) => a.data.order - b.data.order);
+const groups = ['Bazat matematikore', 'Teknikat e skemave', 'Analiza dhe metoda'] as const;
+const prov = { kurs: ['Nga fletoret e kursit', 'chip-data'], plotesuese: ['Plotësuese [A/T]', 'chip-accent'], perzier: ['Kurs dhe plotësim', ''] } as const;
+---
+
+<BaseLayout title="Biblioteka" section="biblioteka" description="Bazat matematikore të kursit të Kriptografisë, me shembujt e fletoreve dhe të provimeve.">
+  <div class="container-page py-12">
+    <header class="max-w-3xl">
+      <p class="eyebrow">Biblioteka</p>
+      <h1 class="mt-3 text-3xl">Matematika pas algoritmeve</h1>
+      <p class="mt-3 text-muted">
+        Shpjegime të shkurtra të ndërtuara nga baza akademike e njohurive. Çdo faqe tregon burimin: fletoret e fotografuara (P), provimet (E), praktikën e rikuperuar (B) ose njohuritë plotësuese (A/T).
+      </p>
+    </header>
+    {
+      groups.map((g) => (
+        <section class="mt-12">
+          <h2 class="mb-4 text-sm font-medium text-muted">{g}</h2>
+          <div class="grid gap-3 md:grid-cols-2">
+            {entries
+              .filter((e) => e.data.group === g)
+              .map((e) => (
+                <a href={`/biblioteka/${e.id}/`} class="card group flex flex-col p-5 transition-colors hover:border-faint/60">
+                  <h3 class="text-base font-semibold">{e.data.title}</h3>
+                  <p class="mt-1.5 text-sm text-muted">{e.data.summary}</p>
+                  <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+                    <span class={`chip ${prov[e.data.provenance][1]}`}>{prov[e.data.provenance][0]}</span>
+                    {e.data.sources.slice(0, 5).map((s) => (
+                      <span class="chip chip-mono">{s}</span>
+                    ))}
+                  </div>
+                </a>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

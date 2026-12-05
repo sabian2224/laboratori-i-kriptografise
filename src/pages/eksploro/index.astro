@@ -1,0 +1,59 @@
+---
+import { ArrowUpRight, ShieldAlert } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALGORITHM_LIST, COVERAGE_LABEL, FAMILY_LABEL } from '../../lib/cryptography/registry';
+import { WORKSPACES } from '../../lib/workspaces';
+
+const families = [...new Set(ALGORITHM_LIST.map((a) => a.family))];
+const coverageChip = { course: 'chip-ok', partial: 'chip-data', exam: 'chip-accent' } as const;
+---
+
+<BaseLayout title="Eksploro algoritmet" section="eksploro" description="Hapësira pune interaktive për 12 algoritmet e kursit të Kriptografisë.">
+  <div class="container-page py-12">
+    <header class="max-w-3xl">
+      <p class="eyebrow">Eksploro</p>
+      <h1 class="mt-3 text-3xl">Algoritmet e kursit</h1>
+      <p class="mt-3 text-muted">
+        Zgjidh një algoritëm për të shifruar, deshifruar dhe ndjekur çdo hap të llogaritjes. Statusi tregon sa e zhvilluar është metoda në materialet e kursit; procedurat plotësuese janë shënuar si të tilla.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs">
+        <span class="chip chip-ok">{COVERAGE_LABEL.course}</span>
+        <span class="chip chip-data">{COVERAGE_LABEL.partial}</span>
+        <span class="chip chip-accent">{COVERAGE_LABEL.exam}</span>
+      </div>
+    </header>
+
+    {
+      families.map((f) => (
+        <section class="mt-12">
+          <h2 class="mb-4 text-sm font-medium text-muted">{FAMILY_LABEL[f]}</h2>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ALGORITHM_LIST.filter((a) => a.family === f).map((a) => (
+              <a href={`/eksploro/${a.id}/`} class="card group flex flex-col p-5 transition-colors hover:border-faint/60">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="text-base font-semibold">{a.name}</h3>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-fg" aria-hidden="true" />
+                </div>
+                <p class="mt-1.5 text-sm text-muted">{a.tagline}</p>
+                <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
+                  <span class={`chip ${coverageChip[a.coverage]}`}>{COVERAGE_LABEL[a.coverage]}</span>
+                  {[...a.notebookSources.slice(0, 2), ...a.examSources.slice(0, 2)].map((s) => (
+                    <span class="chip chip-mono">{s}</span>
+                  ))}
+                </div>
+                <div class="mt-3 flex items-center gap-3 border-t border-line-soft pt-3 text-xs text-faint">
+                  <span>{WORKSPACES[a.id].exercises.length} ushtrime</span>
+                  {a.hasCryptanalysis && (
+                    <span class="inline-flex items-center gap-1">
+                      <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" /> kriptanalizë
+                    </span>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

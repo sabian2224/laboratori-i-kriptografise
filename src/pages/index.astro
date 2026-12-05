@@ -1,0 +1,134 @@
+---
+import { ArrowRight, BookOpen, FlaskConical, LineChart, Microscope } from 'lucide-react';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALGORITHM_LIST, FAMILY_LABEL } from '../lib/cryptography/registry';
+import { euclidTrace } from '../lib/mathematics/modular';
+import { WORKSPACES } from '../lib/workspaces';
+
+// Specimen computed at build time with the same engine the workspaces use (P10: 15⁻¹ mod 26).
+const e = euclidTrace(15, 26);
+const exercises = Object.values(WORKSPACES).reduce((s, d) => s + d.exercises.length, 0);
+const families = [...new Set(ALGORITHM_LIST.map((a) => a.family))];
+const steps = ['Pyetja dhe hipoteza', 'Algoritmet', 'Konfigurimi', 'Ekzekutimi', 'Rezultatet', 'Raporti'];
+---
+
+<BaseLayout section="home">
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container-page relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class="eyebrow">Kursi i Kriptografisë · UAMD</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Eksploro. Eksperimento. Zbulo.</h1>
+        <p class="mt-5 max-w-xl text-lg text-muted">Një laborator interaktiv për të kuptuar matematikën dhe shkencën e kriptografisë.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/eksploro/" class="btn btn-primary h-10 px-5">Eksploro algoritmet <ArrowRight aria-hidden="true" /></a>
+          <a href="/studime/krijo/" class="btn h-10 px-5">Krijo një studim</a>
+        </div>
+        <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+          <div><dt class="text-muted">Algoritme</dt><dd class="mt-0.5 font-mono text-xl">{ALGORITHM_LIST.length}</dd></div>
+          <div><dt class="text-muted">Ushtrime të verifikuara</dt><dd class="mt-0.5 font-mono text-xl">{exercises}</dd></div>
+          <div><dt class="text-muted">Llogaritje në server</dt><dd class="mt-0.5 font-mono text-xl">0</dd></div>
+        </dl>
+      </div>
+
+      <figure class="card overflow-hidden" aria-label="Shembull llogaritjeje: inversi i 15 modulo 26">
+        <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
+          <span class="text-xs text-muted">Inversi modular · Euklidi dhe zëvendësimi prapa</span>
+          <span class="chip chip-mono chip-data">P10</span>
+        </div>
+        <div class="grid gap-5 p-5 sm:grid-cols-2">
+          <div>
+            <p class="eyebrow mb-2">Pjesëtimet</p>
+            <pre class="calc text-muted">{e.divisions.map((d) => `${d.A} = ${d.q}·${d.B} + ${d.r}`).join('\n')}</pre>
+          </div>
+          <div>
+            <p class="eyebrow mb-2">Kthimi prapa</p>
+            <pre class="calc text-muted">{e.substitution.join('\n')}</pre>
+          </div>
+        </div>
+        <div class="flex items-center justify-between border-t border-line bg-surface/50 px-5 py-3">
+          <span class="font-mono text-sm">15⁻¹ ≡ <span class="text-data">{String(e.inverse)}</span> (mod 26)</span>
+          <a href="/eksploro/afine/?ushtrim=p10-jtuzjkt" class="text-xs text-muted hover:text-fg">Hape te shifra afine →</a>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <div class="grid gap-4 md:grid-cols-3">
+      <a href="/eksploro/" class="card group p-6 transition-colors hover:border-faint/60">
+        <Microscope className="h-5 w-5 text-data" aria-hidden="true" />
+        <h2 class="mt-4 text-lg">Eksploro</h2>
+        <p class="mt-2 text-sm text-muted">Një hapësirë pune për çdo algoritëm të kursit: shifrim, deshifrim, çelësa të vlefshëm, vizualizime dhe çdo hap i llogaritjes me shënimin e fletoreve.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm text-muted group-hover:text-fg">12 algoritme <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+      </a>
+      <a href="/studime/krijo/" class="card group p-6 transition-colors hover:border-faint/60">
+        <LineChart className="h-5 w-5 text-data" aria-hidden="true" />
+        <h2 class="mt-4 text-lg">Studime</h2>
+        <p class="mt-2 text-sm text-muted">Formulo një pyetje, zgjidh algoritmet dhe mat. Eksperimentet ekzekutohen në shfletues dhe prodhojnë raport me metodologji, rezultate dhe kufizime.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm text-muted group-hover:text-fg">Studio kërkimore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+      </a>
+      <a href="/biblioteka/" class="card group p-6 transition-colors hover:border-faint/60">
+        <BookOpen className="h-5 w-5 text-data" aria-hidden="true" />
+        <h2 class="mt-4 text-lg">Biblioteka</h2>
+        <p class="mt-2 text-sm text-muted">Aritmetika modulare, Euklidi, matricat, fuqizimi modular, mbetjet kineze dhe interpolimi, të shpjeguara me shembujt e kursit.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm text-muted group-hover:text-fg">Bazat matematikore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-raised/40">
+    <div class="container-page grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">Algoritmet</p>
+        <h2 class="mt-3 text-2xl">Nga zhvendosja e Cezarit te ndarja e sekretit</h2>
+        <p class="mt-3 text-muted">Çdo algoritëm ka statusin e mbulimit sipas bazës së njohurive: metodë e zhvilluar në fletore, pjesërisht në kurs, ose pyetje provimi me procedurë plotësuese.</p>
+      </div>
+      <div class="gap-8 sm:columns-2">
+        {
+          families.map((f) => (
+            <div class="mb-6 break-inside-avoid">
+              <p class="mb-2 text-xs font-medium text-muted">{FAMILY_LABEL[f]}</p>
+              <ul class="space-y-1">
+                {ALGORITHM_LIST.filter((a) => a.family === f).map((a) => (
+                  <li>
+                    <a href={`/eksploro/${a.id}/`} class="group flex items-center justify-between rounded-md px-2 py-1.5 text-sm hover:bg-surface">
+                      <span>{a.name}</span>
+                      <span class="font-mono text-[0.7rem] text-faint group-hover:text-muted">{[...a.notebookSources, ...a.examSources][0] ?? ''}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">Studio kërkimore</p>
+        <h2 class="mt-3 text-2xl">Matje të vërteta, përfundime të kufizuara</h2>
+        <p class="mt-3 text-muted">
+          Koha matet me ngrohje, paketim dhe përsëritje në rend të rastësishëm. Raporti dallon matjet nga vetitë teorike, nuk jep pikë sigurie dhe thotë qartë kur provat nuk mjaftojnë.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/studime/krijo/" class="btn btn-primary"><FlaskConical aria-hidden="true" /> Krijo një studim</a>
+          <a href="/studime/studim/?shembull=referenca" class="btn">Shih studimin e referencës</a>
+        </div>
+      </div>
+      <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          steps.map((s, i) => (
+            <li class="card-inset p-4">
+              <span class="font-mono text-xs text-faint">0{i + 1}</span>
+              <p class="mt-1 text-sm font-medium">{s}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

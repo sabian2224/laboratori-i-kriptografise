@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronLeft } from 'lucide-react';
+import Workspace from '../../components/algorithms/Workspace';
+import TexMath from '../../components/ui/Math.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALGORITHM_IDS, ALGORITHMS, COVERAGE_LABEL, FAMILY_LABEL, type AlgorithmId } from '../../lib/cryptography/registry';
+
+export function getStaticPaths() {
+  return ALGORITHM_IDS.map((algorithm) => ({ params: { algorithm } }));
+}
+
+const id = Astro.params.algorithm as AlgorithmId;
+const a = ALGORITHMS[id];
+const library = (await getCollection('biblioteka')).filter((e) => a.library.includes(e.id));
+const coverageChip = { course: 'chip-ok', partial: 'chip-data', exam: 'chip-accent' } as const;
+const idx = ALGORITHM_IDS.indexOf(id);
+const prev = idx > 0 ? ALGORITHMS[ALGORITHM_IDS[idx - 1]] : null;
+const next = idx < ALGORITHM_IDS.length - 1 ? ALGORITHMS[ALGORITHM_IDS[idx + 1]] : null;
+---
+
+<BaseLayout title={a.name} section="eksploro" description={`${a.name}: ${a.tagline}`}>
+  <div class="container-page py-10">
+    <a href="/eksploro/" class="inline-flex items-center gap-1 text-sm text-muted hover:text-fg"><ChevronLeft className="h-4 w-4" aria-hidden="true" /> Të gjitha algoritmet</a>
+
+    <header class="mt-5 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <p class="eyebrow">{FAMILY_LABEL[a.family]}</p>
+        <h1 class="mt-2 text-3xl">{a.name}</h1>
+        <p class="mt-3 max-w-2xl text-muted">{a.description}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-1.5">
+          <span class={`chip ${coverageChip[a.coverage]}`}>{COVERAGE_LABEL[a.coverage]}</span>
+          {a.notebookSources.map((s) => <span class="chip chip-mono chip-data">{s}</span>)}
+          {a.examSources.map((s) => <span class="chip chip-mono chip-accent">{s}</span>)}
+        </div>
+        <p class="mt-3 text-xs text-faint">{a.courseStatus}</p>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow mb-3">Formulat</p>
+        <dl class="space-y-3">
+          {
+            a.formulas.map((f) => (
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <dt class="text-xs text-muted">{f.label}</dt>
+                <dd class="overflow-x-auto">
+                  <TexMath tex={f.tex} />
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="mt-4 border-t border-line pt-3">
+          <p class="text-xs text-muted">Çelësi</p>
+          <p class="mt-1 text-sm">{a.keyDescription}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="mt-10">
+      <Workspace client:load id={id} />
+    </div>
+
+    <section class="mt-12 grid gap-4 md:grid-cols-3" aria-label="Vetitë teorike">
+      <div class="card p-5">
+        <p class="eyebrow">Hapësira e çelësave</p>
+        <p class="mt-2 text-sm">{a.keyspace}</p>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow">Kompleksiteti</p>
+        <p class="mt-2 text-sm">{a.complexity}</p>
+      </div>
+      <div class="card p-5">
+        <p class="eyebrow">Kufizimi kryesor</p>
+        <p class="mt-2 text-sm">{a.limitation}</p>
+      </div>
+    </section>
+
+    <section class="mt-4 grid gap-4 md:grid-cols-[1.4fr_1fr]">
+      <div class="card p-5">
+        <p class="eyebrow mb-2">Shënime për sigurinë</p>
+        <ul class="list-disc space-y-1.5 pl-5 text-sm text-muted">
+          {a.securityNotes.map((n) => <li>{n}</li>)}
+        </ul>
+        <p class="mt-3 text-xs text-faint">Burimi: tabela krahasuese dhe shënimet teknike të bazës së njohurive (f. 29). Parametrat e laboratorit janë mësimorë.</p>
+      </div>
+      {
+        library.length > 0 && (
+          <div class="card p-5">
+            <p class="eyebrow mb-2">Në bibliotekë</p>
+            <ul class="space-y-1">
+              {library.map((l) => (
+                <li>
+                  <a href={`/biblioteka/${l.id}/`} class="link text-sm">
+                    {l.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </section>
+
+    <nav class="mt-12 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm" aria-label="Algoritmi tjetër">
+      {prev ? <a href={`/eksploro/${prev.id}/`} class="text-muted hover:text-fg">← {prev.name}</a> : <span />}
+      {next ? <a href={`/eksploro/${next.id}/`} class="text-muted hover:text-fg">{next.name} →</a> : <span />}
+    </nav>
+  </div>
+</BaseLayout>

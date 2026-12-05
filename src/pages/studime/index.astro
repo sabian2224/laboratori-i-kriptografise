@@ -1,0 +1,48 @@
+---
+import { FlaskConical } from 'lucide-react';
+import StudiesHome from '../../components/research/StudiesHome';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TEMPLATES } from '../../lib/research/templates';
+import { ALGORITHMS } from '../../lib/cryptography/registry';
+---
+
+<BaseLayout title="Studime" section="studime" description="Studio kërkimore: eksperimente krahasuese me algoritmet e kursit, të ekzekutuara në shfletues.">
+  <div class="container-page py-12">
+    <header class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Studio kërkimore</p>
+        <h1 class="mt-3 text-3xl">Studime</h1>
+        <p class="mt-3 text-muted">
+          Formulo një pyetje, zgjidh algoritmet dhe mat kohën, korrektësinë, gjatësitë dhe frekuencat. Raporti ndan matjet nga vetitë teorike dhe nuk rendit algoritmet sipas sigurisë.
+        </p>
+      </div>
+      <a href="/studime/krijo/" class="btn btn-primary h-10 px-5"><FlaskConical aria-hidden="true" /> Krijo një studim</a>
+    </header>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <StudiesHome client:load />
+      <aside class="space-y-6">
+        <a href="/studime/studim/?shembull=referenca" class="card block p-5 transition-colors hover:border-faint/60">
+          <p class="eyebrow">Studimi i referencës</p>
+          <p class="mt-2 text-sm font-medium">Krahasim i 12 algoritmeve në katër gjatësi</p>
+          <p class="mt-1 text-sm text-muted">Matje reale të ekzekutuara me skriptin e projektit, me konfigurim, matje të papërpunuara dhe raport.</p>
+        </a>
+        <div>
+          <p class="eyebrow mb-3">Shabllone</p>
+          <ul class="space-y-2">
+            {
+              TEMPLATES.map((t) => (
+                <li>
+                  <a href={`/studime/krijo/?shabllon=${t.id}`} class="card block p-4 transition-colors hover:border-faint/60">
+                    <span class="text-sm font-medium">{t.title}</span>
+                    <span class="mt-0.5 block text-xs text-muted">{t.algorithms.map((a) => ALGORITHMS[a].name).join(' · ')}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

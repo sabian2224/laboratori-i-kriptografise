@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALGORITHM_LIST, COVERAGE_LABEL } from '../lib/cryptography/registry';
+import { PROVENANCE_LABEL } from '../lib/cryptography/types';
+
+const provenance = [
+  ['P', 'Faqe e fotografuar e shënimeve të kursit (P01–P24).', 'Rendi i hapave dhe simbolika. Disa faqe kanë shembuj të etiketuar “nga Gemini”, që shënohen si të tillë.'],
+  ['E', 'Pyetje nga tezat E1–E4.', 'Hyrja dhe kërkesa. Rezultatet e rillogaritura shënohen veçmas.'],
+  ['B', 'Praktikë nga bisedat e nëntorit, e rikuperuar pjesërisht.', 'Ushtrime të zgjidhura, të nisura ose të propozuara.'],
+  ['K', 'Study Kit dhe përmbledhja në shqip.', 'Orientim; material i prejardhur.'],
+  ['A', 'Njohuri akademike plotësuese (literaturë).', 'Procedurat që kursi nuk i demonstron: Rabin, Shamir, ElGamal etj.'],
+  ['T', 'Kontroll ose rekomandim teknik i bazës së njohurive.', 'Pseudokodi, testet, trajtimi i gabimeve, metodologjia.'],
+] as const;
+
+const discrepancies = [
+  ['P10–P11 · afine', 'P10 shkruan D(y) = 7y − 1 pasi gjen −77 ≡ 1; P11 përdor 7y + 1.', '7(y − 11) ≡ 7y + 1. Laboratori përdor 7y + 1; te J = 9 del 12 = M, si në P11.'],
+  ['P07 · Cezari', 'WOODS SXQSX ZKBSC jep MEETI INGIN PARIS, me dy I.', 'Kthimi ruan dy I-të. Një drejtshkrim më i natyrshëm nuk përdoret si vektor prove.'],
+  ['E1.1 · Playfair', 'K02 jep QOHH; në fotografinë e tezës lexohet QOHW.', 'Ushtrimi dhe testet ndjekin fotografinë E1.'],
+  ['P18 · Pohlig–Hellman', 'Hyrja e parë e Euklidit me 67 është vijëzuar; alfabeti i zgjeruar nuk jepet.', 'Përdoret 66 = 9·7 + 3, d = 19 dhe kontrollohet vetëm blloku 38.'],
+  ['E1.3 · Pohlig–Hellman', 'Euklidi për d punon me p − 1 = 108.', 'd = 49 nga 108, jo nga 109. Laboratori e tregon modulin p − 1 veç.'],
+  ['P22 · Hill', 'Në rreshtin me 519 shënohet edhe simboli i inversit.', '519 është përcaktori; reduktohet në 25, pastaj gjendet inversi 25.'],
+  ['P19 · matrica', 'Shembulli 3×2 me 2×2 jep 10 në pozicionin (2, 1).', 'Nga rreshti (4, −2) dhe kolona (−3, −1) del −10.'],
+  ['E4.5 · ElGamal', 'K10 e quan pyetje deshifrimi; teza kërkon çelësin publik dhe shifrimin. Disa shifra lexohen me vështirësi.', 'Drejtimi ndjek pyetjen. Parametrat q = 71, g = 7, a = 45, k = 3, P = 12 janë lexim me rezervë.'],
+  ['Profili A = 1', 'Praktika B përdor A = 1 për Pohlig–Hellman.', 'Me p = 23 dhe A = 1…Z = 26 disa shkronja nuk kanë bllok të vlefshëm; laboratori e refuzon me shpjegim.'],
+];
+---
+
+<BaseLayout title="Rreth projektit" section="rreth" description="Qëllimi, burimet akademike dhe kufizimet e Laboratorit të Kriptografisë.">
+  <div class="container-page py-12">
+    <div class="grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <nav class="hidden lg:block" aria-label="Përmbajtja e faqes">
+        <ul class="sticky top-20 space-y-1.5 text-sm text-muted">
+          <li><a href="#qellimi" class="hover:text-fg">Qëllimi</a></li>
+          <li><a href="#burimet" class="hover:text-fg">Burimet akademike</a></li>
+          <li><a href="#mbulimi" class="hover:text-fg">Mbulimi i algoritmeve</a></li>
+          <li><a href="#mosperputhjet" class="hover:text-fg">Mospërputhjet</a></li>
+          <li><a href="#privatesia" class="hover:text-fg">Llogaritja dhe privatësia</a></li>
+          <li><a href="#kufizimet" class="hover:text-fg">Kufizimet</a></li>
+        </ul>
+      </nav>
+      <div class="max-w-3xl">
+        <p class="eyebrow">Rreth projektit</p>
+        <h1 class="mt-3 text-3xl">Laboratori i Kriptografisë</h1>
+        <p class="mt-4 text-muted">
+          Projekt universitar i Sabian Zhupës për kursin e Kriptografisë, Master i Shkencave Kompjuterike të Aplikuara, Universiteti “Aleksandër Moisiu” Durrës. Pedagog: Artur Baxhaku.
+        </p>
+
+        <section id="qellimi" class="prose-lab mt-10">
+          <h2>Qëllimi</h2>
+          <p>
+            Laboratori i lejon studentit të shohë llogaritjen pas çdo shifre të kursit, me të njëjtin shënim dhe të njëjtin rend hapash si në fletore. Studio kërkimore e çon këtë më tej: formulohet një pyetje, maten algoritmet në shfletues dhe prodhohet një raport që ndan matjet nga vetitë teorike.
+          </p>
+          <p>
+            Projekti nuk shton algoritme jashtë profilit të kursit. Procedurat që kursi i përmend vetëm si pyetje provimi plotësohen nga literatura dhe shënohen si të tilla.
+          </p>
+        </section>
+
+        <section id="burimet" class="mt-12">
+          <h2 class="text-xl">Burimet akademike</h2>
+          <p class="mt-3 text-sm text-muted">
+            Burimi kryesor është <em>Laboratori i Kriptografisë · Baza akademike e njohurive</em> (4 dhjetor 2026), e ndërtuar nga shënimet e fotografuara të kursit dhe katër teza provimi. Çdo ushtrim dhe çdo hap mban kodin e prejardhjes:
+          </p>
+          <div class="mt-4 overflow-x-auto rounded-lg border border-line">
+            <table class="table">
+              <thead><tr><th>Kodi</th><th>Kuptimi</th><th>Përdorimi</th></tr></thead>
+              <tbody>
+                {
+                  provenance.map(([k, a, b]) => (
+                    <tr>
+                      <td><span class="chip chip-mono">{k}</span></td>
+                      <td>
+                        <span class="font-medium">{PROVENANCE_LABEL[k]}</span>
+                        <span class="block text-muted">{a}</span>
+                      </td>
+                      <td class="text-muted">{b}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm text-muted">Literatura plotësuese [A]:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted">
+            <li>Menezes, A. J., van Oorschot, P. C., Vanstone, S. A. <em>Handbook of Applied Cryptography</em>, CRC Press, kap. 8 (§8.2 RSA, §8.3 Rabin, §8.4 ElGamal, §8.6.1 Merkle–Hellman).</li>
+            <li>Shamir, A. (1979). How to share a secret. <em>Communications of the ACM</em>, 22(11), 612–613.</li>
+            <li>Shannon, C. E. (1949). Communication Theory of Secrecy Systems. <em>Bell System Technical Journal</em>, 28(4), 656–715.</li>
+          </ul>
+        </section>
+
+        <section id="mbulimi" class="mt-12">
+          <h2 class="text-xl">Mbulimi i algoritmeve</h2>
+          <div class="mt-4 overflow-x-auto rounded-lg border border-line">
+            <table class="table">
+              <thead><tr><th>Algoritmi</th><th>Statusi</th><th>Në shënime</th><th>Provimi</th></tr></thead>
+              <tbody>
+                {
+                  ALGORITHM_LIST.map((a) => (
+                    <tr>
+                      <td><a href={`/eksploro/${a.id}/`} class="link">{a.name}</a></td>
+                      <td class="whitespace-nowrap text-muted">{COVERAGE_LABEL[a.coverage]}</td>
+                      <td class="text-muted">{a.courseStatus}</td>
+                      <td class="font-mono text-xs text-muted">{a.examSources.join(', ') || '—'}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="mosperputhjet" class="mt-12">
+          <h2 class="text-xl">Mospërputhjet dhe vendimet</h2>
+          <p class="mt-3 text-sm text-muted">Burimi ruhet siç është. Zbatimi ndjek variantin matematikisht të saktë dhe e shënon zgjedhjen.</p>
+          <div class="mt-4 space-y-2">
+            {
+              discrepancies.map(([w, s, d]) => (
+                <div class="card-inset grid gap-2 p-4 text-sm md:grid-cols-[10rem_1fr_1fr]">
+                  <span class="font-medium">{w}</span>
+                  <span class="text-muted">{s}</span>
+                  <span>{d}</span>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section id="privatesia" class="prose-lab mt-12">
+          <h2>Llogaritja dhe privatësia</h2>
+          <ul>
+            <li>Të gjitha llogaritjet bëhen në shfletues. Nuk ka server, llogari përdoruesi apo bazë të dhënash të jashtme.</li>
+            <li>Çelësat e rastësishëm gjenerohen me <code>crypto.getRandomValues</code>.</li>
+            <li>Studimet ruhen në IndexedDB të kësaj pajisjeje. Fshirja e të dhënave të faqes i fshin edhe ato; për ruajtje afatgjatë përdor eksportin JSON.</li>
+            <li>Aritmetika e numrave të mëdhenj përdor <code>BigInt</code>. Asnjë bibliotekë e jashtme kriptografike nuk përdoret për veprimet që studenti duhet t’i kuptojë.</li>
+          </ul>
+        </section>
+
+        <section id="kufizimet" class="prose-lab mt-12">
+          <h2>Kufizimet</h2>
+          <ul>
+            <li>Parametrat janë mësimorë. RSA, Rabin, ElGamal dhe çanta e shpinës zbatohen në formën aritmetike të tezave, pa kodim standard të mesazhit, dhe nuk janë të sigurta për përdorim real.</li>
+            <li>Hill mbështetet vetëm për 2×2, sepse kursi nuk ka shembull të përfunduar 3×3.</li>
+            <li>Matjet e kohës vlejnë për pajisjen dhe shfletuesin ku u kryen. Ato nuk japin nivel sigurie.</li>
+            <li>Disa leximet e provimeve mbeten me rezervë (E4). Ushtrimet përkatëse e shënojnë këtë.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "title": "Studimi i referencës: 12 algoritmet e kursit mbi të njëjtin tekst shqip",
+  "objective": "Të maten koha e shifrimit dhe e deshifrimit, korrektësia e kthimit, gjatësitë pas përgatitjes dhe ndikimi në frekuenca për të 12 algoritmet e laboratorit, mbi të njëjtën ngarkesë shqipe në katër gjatësi.",
+  "question": "Si ndryshon koha për shkronjë kur veprimi kalon nga zëvendësimi i shkronjave te aritmetika me fuqizim modular, dhe cilat skema e ruajnë profilin e frekuencave të tekstit?",
+  "hypothesisText": "Shifrimi afin është më i shpejtë se shifrimi Pohlig–Hellman për të njëjtin tekst.",
+  "hypothesis": {
+    "kind": "faster",
+    "a": "afine",
+    "b": "pohlig-hellman",
+    "direction": "encrypt"
+  },
+  "templateId": null,
+  "algorithms": [
+    "cezar",
+    "afine",
+    "hill",
+    "playfair",
+    "vigenere",
+    "vernam",
+    "pohlig-hellman",
+    "rsa",
+    "rabin",
+    "canta",
+    "shamir",
+    "elgamal"
+  ],
+  "message": {
+    "source": "corpus",
+    "text": "",
+    "lengths": [
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "seed": 2026
+  },
+  "keys": {
+    "cezar": {
+      "k": "23"
+    },
+    "afine": {
+      "a": "5",
+      "b": "3"
+    },
+    "hill": {
+      "matrix": "5 6 20 1"
+    },
+    "playfair": {
+      "keyword": "KNOSPZWT"
+    },
+    "vigenere": {
+      "keyword": "QYFZGZ"
+    },
+    "vernam": {
+      "policy": "otp-fresh-per-message"
+    },
+    "pohlig-hellman": {
+      "p": "461",
+      "e": "169"
+    },
+    "rsa": {
+      "p": "83",
+      "q": "197",
+      "e": "10277"
+    },
+    "rabin": {
+      "p": "43",
+      "q": "47"
+    },
+    "canta": {
+      "Y": "4456 2230 6 3353 4482 2282 3449 210 3769 1973",
+      "q": "5569",
+      "k": "2228"
+    },
+    "shamir": {
+      "p": "31",
+      "t": "3",
+      "n": "5"
+    },
+    "elgamal": {
+      "q": "1279",
+      "g": "69",
+      "a": "976"
+    }
+  },
+  "repetitions": 30,
+  "warmup": 5,
+  "minSampleMs": 2,
+  "metrics": [
+    "koha",
+    "korrektesia",
+    "gjatesia",
+    "frekuenca",
+    "celesat",
+    "teorike"
+  ]
+}

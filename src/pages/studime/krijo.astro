@@ -1,0 +1,15 @@
+---
+import { ChevronLeft } from 'lucide-react';
+import StudyWizard from '../../components/research/StudyWizard';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Krijo një studim" section="studime" description="Krijo një studim krahasues me algoritmet e kursit.">
+  <div class="container-page py-10">
+    <a href="/studime/" class="no-print inline-flex items-center gap-1 text-sm text-muted hover:text-fg"><ChevronLeft className="h-4 w-4" aria-hidden="true" /> Studimet</a>
+    <h1 class="mt-4 text-2xl">Krijo një studim</h1>
+    <div class="mt-6">
+      <StudyWizard client:only="react" />
+    </div>
+  </div>
+</BaseLayout>
